@@ -15,3 +15,11 @@ I know, this definition could appear a little generic so let me clarify what Str
 * **Strehler is not** a framework. [Dancer2](http://search.cpan.org/~xsawyerx/Dancer2-0.11/lib/Dancer2.pm) is and I used it to create my piece of software. You decide to use Strehler because you already decided to use Dancer2 to design your website. After Strehler installation you keep all Dancer2 features and capabilities, you just add to them the ones coming with Strehler.
 
 So, Strehler is just a backend where you can write and manage contents (texts and images), multilanguage content if you need them. It's just one half of the site you're thinking about, but you can take that half as already done and work only on the other one.
+
+## About Dancer2
+
+I will not say too many words about [Dancer2](http://search.cpan.org/~xsawyerx/Dancer2-0.11/lib/Dancer2.pm). It's just one of the most smart and clever MVC framework written in perl on the stage today. I chose it as my framework when I want to write a site with perl, so I naturally wrote Strehler on top of it.
+
+## About Giorgio Strehler
+
+The name of the software is just a joke. [Giorgio Strehler](http://en.wikipedia.org/wiki/Giorgio_Strehler) was an important italian threatre director. I thought he was the right man to manage a Dancer! And remember that i'm italian, so I wanted a bit of italian pride in my project.
