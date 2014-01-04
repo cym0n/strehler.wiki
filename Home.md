@@ -1,1 +1,18 @@
-Welcome to the strehler wiki!
+# Strehler
+
+Welcome to the Strehler wiki! In these pages i'll try to explain the project and convince you that is good so that you start using it and think about contribute to it!
+
+### [What and why](about)
+
+### [Installation](install)
+
+### [Configuration](configuration)
+
+### [Backoffice interface](interface)
+
+### [Extra objects](extra-objects)
+
+### [TODO](todo)
+ 
+
+
