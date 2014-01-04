@@ -1,0 +1,36 @@
+So you decided to use Strehler. It's time for you to discover that installation could be a little tricky...
+
+Unfortunately at this time there's not a one-click installation for Strehler. I'm thinking a lot about how to make it smart, but i'm encountering some problems. You can't just get Strehler from CPAN because i'm not sure that the software i create is suitable for a CPAN package. It's... a collection of things, it was designed as a proto-dancer site that you can expand to make it complete. As you can see the project has a structure very similar to the one of a Dancer2 project because... IT IS a Dancer2 project... well, pieces of it.
+Other than that, Strehler needs a database structure that you have to create for it. But let us see the procedure step by step.
+
+## Requirements
+
+* **Dancer2**: obviously,  _0.11 version_ or superior.
+* **Dancer2::Plugin::DBIC**: we'll work with databases...
+* **HTML::FormFu**: we'll work also with forms...
+* **Authen::Passphrase::BlowfishCrypt**: for backend authentication
+
+## Software installation
+
+Just fetch the Strehler project from the github repository. Then copy all the directories from under the src directory in your Dancer2 project. Strehler is designed to be self-contained so nothing of what you'll copy will overwrite something written by you. Just remember that in many cases (forms, views...) strehler elements are in the admin subdirectory.
+
+In my projects, the Dancer2 site starts always from src directory, so I can easly manage Strehler software using git. I just add the Strehler repository as a remote named strehler and when I want to update things I just do **git pull strehler master**. As I said, nothing from the Strehler software should be changed working on the site, after installation, so there's no risk of overlap between site work and strehler work.
+
+## Database init
+
+Database connection is done via Dancer2, so you can use every database Dancer2 can manage. In the SQL directory you can find SQL scripts to create Strehler tables. You can start launching the CREATE scripts in any order you like. At the end of them, you can start launching scripts with 001_..., 002_...
+
+## Admin user
+
+There's just one more script to launch, not added to the project for security reasons.
+In the scripts directory you'll find a perl script **create_admin.pl**. Launch it wherever you like, it's only requirement is Authen::Passphrase::BlowfishCrypt, so make sure it's available. After inserting your preferred admin password, the script will generate a SQL insert. Putting it in your database will give you an admin user (username: admin) to use to enter the Strehler backend. Using that, you can create all the other users you like.
+
+Problem launching the create_admin.pl script?
+
+This insert:
+
+``
+INSERT INTO USERS (USER, PASSWORD_HASH, PASSWORD_SALT, ROLE) VALUES ('admin', 'SnbwVypRtNBehDfZrMMUKEIVfCEDZcW', 'AdFvGp4nXVVfj984NWlYI.', 'admin');
+``
+
+will create a user admin with password admin. CHANGE THE PASSWORD AT YOUR FIRST LOGIN.
