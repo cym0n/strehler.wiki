@@ -30,7 +30,9 @@ Problem launching the create_admin.pl script?
 This insert:
 
 ```
-INSERT INTO USERS (USER, PASSWORD_HASH, PASSWORD_SALT, ROLE) VALUES ('admin', 'SnbwVypRtNBehDfZrMMUKEIVfCEDZcW', 'AdFvGp4nXVVfj984NWlYI.', 'admin');
+INSERT INTO USERS (USER, PASSWORD_HASH, PASSWORD_SALT, ROLE) 
+VALUES ('admin', 'SnbwVypRtNBehDfZrMMUKEIVfCEDZcW', 
+'AdFvGp4nXVVfj984NWlYI.', 'admin');
 ```
 
 will create a user admin with password admin. CHANGE THE PASSWORD AT YOUR FIRST LOGIN.
