@@ -4,15 +4,14 @@ Welcome to the Strehler wiki! In these pages i'll try to explain the project and
 
 ### [What and why](wiki/about)
 
-### [Installation](install)
+### [Installation](wiki/install)
 
-### [Configuration](configuration)
+### [Configuration](wiki/configuration)
 
-### [Backoffice interface](interface)
+### [Backoffice interface](wiki/interface)
 
-### [Extra objects](extra-objects)
+### [Extra objects](wiki/extra-objects)
 
-### [TODO](todo)
+### [TODO](wiki/todo)
  
-
 
