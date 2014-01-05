@@ -1,0 +1,18 @@
+# Configuration
+
+Installation of Strehler could be a lot of work, but its configuration is just fun!
+
+Pulling down the Strehler project you fetched also a file named **config.yml.strehler** containing all the lines you can add to your config.yml to configure Strehler. Let's see it:
+
+```
+Strehler:
+    admin_secured: 0
+    languages: ['it', 'en']
+    default_language: 'it'
+    extra_menu: [...]
+```
+
+* admin_secured: with 0 can turn off the login in the backend. You should use this configuration only for development purpose, never in production.
+* languages: all the managed languages. For every language Strehler will ask multilanguage data on element creation.
+* default_language: the default language
+* extra_menu: the extra_menu part will have a section by itself.
