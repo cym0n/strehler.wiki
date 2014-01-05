@@ -20,6 +20,8 @@ In my projects, the Dancer2 site starts always from src directory, so I can easl
 
 Database connection is done via Dancer2, so you can use every database Dancer2 can manage. In the SQL directory you can find SQL scripts to create Strehler tables. You can start launching the CREATE scripts in any order you like. At the end of them, you can start launching scripts with 001_..., 002_...
 
+SQL scripts are written looking for a MySQL server. They have no indexes so you can use them also with a MyISAM engine (problems come with this, we'll talk about them soon).
+
 ## Admin user
 
 There's just one more script to launch, not added to the project for security reasons.
@@ -36,3 +38,132 @@ VALUES ('admin', 'SnbwVypRtNBehDfZrMMUKEIVfCEDZcW',
 ```
 
 will create a user admin with password admin. CHANGE THE PASSWORD AT YOUR FIRST LOGIN.
+
+## DBIx::Class models
+
+After tables creation you need to create the DBIx::Class models to manage them. Fastest way is to use **DBIx::Class::Schema::Loader**. This is the very standard way I dump the schema:
+
+```
+dbicdump -o dump_directory=. -o components='["InflateColumn::DateTime"]' Site::SiteDB dbi:mysql:database=dbname dbuser dbpassword
+```
+
+This IS NOT enough.
+As I said SQL scripts don't carry any index so no relationships will be created by the schema loader.
+BUT relationships are used by Strehler... so you have to add them to the models...
+
+(remember! Change all the Site::SiteDB occurrences with your project namespace)
+
+In the Article.pm:
+
+```
+__PACKAGE__->has_many(
+  "contents",
+  "Site::SiteDB::Result::Content",
+  { "foreign.article" => "self.id" },
+  { cascade_copy => 0, cascade_delete => 0 },
+);
+
+__PACKAGE__->belongs_to(
+  "category",
+  "Site::SiteDB::Result::Category",
+  { id => "category" },
+  {
+    is_deferrable => 1,
+    join_type     => "LEFT",
+    on_delete     => undef,
+    on_update     => undef,
+  },
+);
+```
+
+```
+In the category.pm
+
+__PACKAGE__->has_many(
+  "images",
+  "Site::SiteDB::Result::Image",
+  { "foreign.category" => "self.id" },
+  { cascade_copy => 0, cascade_delete => 0 },
+);
+
+__PACKAGE__->has_many(
+  "articles",
+  "Site::SiteDB::Result::Article",
+  { "foreign.category" => "self.id" },
+  { cascade_copy => 0, cascade_delete => 0 },
+);
+
+__PACKAGE__->belongs_to(
+  "parent_category",
+  "Site::SiteDB::Result::Category",
+  { id => "parent" },
+  {
+    is_deferrable => 1,
+    join_type     => "LEFT",
+    on_delete     => undef,
+    on_update     => undef,
+  },
+);
+
+__PACKAGE__->has_many(
+  "subcategories",
+  "Site::SiteDB::Result::Category",
+  { "foreign.parent" => "self.id" },
+  { cascade_copy => 0, cascade_delete => 0 },
+);
+```
+
+Content.pm
+
+```
+__PACKAGE__->belongs_to(
+  "article",
+  "Site::SiteDB::Result::Article",
+  { id => "article" },
+  {
+    is_deferrable => 1,
+    join_type     => "LEFT",
+    on_delete     => "CASCADE",
+    on_update     => "CASCADE",
+  },
+);
+```
+
+Description.pm
+
+```
+__PACKAGE__->belongs_to(
+  "image",
+  "Site::SiteDB::Result::Image",
+  { id => "image" },
+  {
+    is_deferrable => 1,
+    join_type     => "LEFT",
+    on_delete     => "CASCADE",
+    on_update     => "CASCADE",
+  },
+);
+```
+
+Image.pm
+
+```
+__PACKAGE__->has_many(
+  "descriptions",
+  "Site::SiteDB::Result::Description",
+  { "foreign.image" => "self.id" },
+  { cascade_copy => 0, cascade_delete => 0 },
+);
+
+__PACKAGE__->belongs_to(
+  "category",
+  "Site::SiteDB::Result::Category",
+  { id => "category" },
+  {
+    is_deferrable => 1,
+    join_type     => "LEFT",
+    on_delete     => undef,
+    on_update     => undef,
+  },
+);
+```
