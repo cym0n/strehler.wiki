@@ -76,9 +76,9 @@ __PACKAGE__->belongs_to(
 );
 ```
 
-```
-In the category.pm
+In the Category.pm
 
+```
 __PACKAGE__->has_many(
   "images",
   "Site::SiteDB::Result::Image",
@@ -167,3 +167,9 @@ __PACKAGE__->belongs_to(
   },
 );
 ```
+
+I know how painful can it be, i'm looking for a cleaner way to do this but it's still in the todo list. Probably the most urgent issue.
+
+## The end
+
+Strehler is installed in your system! Now you need to configure it and then you can use it for your site!
