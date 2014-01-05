@@ -41,7 +41,7 @@ will create a user admin with password admin. CHANGE THE PASSWORD AT YOUR FIRST 
 
 ## DBIx::Class models
 
-After tables creation you need to create the DBIx::Class models to manage them. Fastest way is to use **DBIx::Class::Schema::Loader**. This is the very standard way I dump the schema:
+After tables creation you need to create the DBIx::Class models to manage them. Fastest way is to use [DBIx::Class::Schema::Loader](http://search.cpan.org/~ilmari/DBIx-Class-Schema-Loader-0.07038/). This is the very standard way I dump the schema:
 
 ```
 dbicdump -o dump_directory=. -o components='["InflateColumn::DateTime"]' Site::SiteDB dbi:mysql:database=dbname dbuser dbpassword
