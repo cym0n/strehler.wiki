@@ -170,6 +170,8 @@ __PACKAGE__->belongs_to(
 
 I know how painful can it be, i'm looking for a cleaner way to do this but it's still in the todo list. Probably the most urgent issue.
 
+As help, in the directory **example/lib/Site/SiteDB/Result** you can see all the set of models, correct and complete. If you want you can change the namespace of the packages in these files (an easy find and replace) and put them in your project.
+
 ## The end
 
 Strehler is installed in your system! Now you need to configure it and then you can use it for your site!
