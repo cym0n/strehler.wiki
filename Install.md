@@ -18,7 +18,7 @@ In my projects, the Dancer2 site starts always from src directory, so I can easl
 
 ## Database init
 
-Database connection is done via Dancer2, so you can use every database Dancer2 can manage. In the SQL directory you can find SQL scripts to create Strehler tables. You can start launching the CREATE scripts in any order you like. At the end of them, you can start launching scripts with 001_..., 002_...
+Database connection is done via Dancer2, so you can use every database Dancer2 can manage. In the SQL directory you can find SQL scripts to create Strehler tables. THe only script you need is the **INIT_STREHLER.sql** script. It's just the concatenation of all the other scripts you find in the directory (done using the little **single_script.sh** script). Launching it is like launching all the scripts needed in the right order (the right order is obviously the one give by scripts names 001_... 002_...)
 
 SQL scripts are written looking for a MySQL server. They have no indexes so you can use them also with a MyISAM engine (problems come with this, we'll talk about them soon).
 
