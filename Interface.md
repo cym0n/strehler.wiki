@@ -28,6 +28,6 @@ Then you have the multilang fields. These fields will be replicated for every la
 * Titolo, the article title.
 * Testo, the article content.
 
-## Image
+## Images
 
 Images as categories and tags as articles, a field to upload the image itself and, as multilanguage fields, just Titolo (title) and Descrizione (description).
