@@ -2,7 +2,7 @@
 
 Installation of Strehler could be a lot of work, but its configuration is just fun!
 
-Pulling down the Strehler project you fetched also a file named **config.yml.strehler** containing all the lines you can add to your config.yml to configure Strehler. Let's see it:
+Pulling down the Strehler project you fetched also the directory **example** containing a file named **config.yml.strehler**. In it there're all the lines you can add to your config.yml to configure Strehler. Let's see it:
 
 ```
 Strehler:
