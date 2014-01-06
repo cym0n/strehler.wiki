@@ -172,6 +172,20 @@ I know how painful can it be, i'm looking for a cleaner way to do this but it's 
 
 As help, in the directory **example/lib/Site/SiteDB/Result** you can see all the set of models, correct and complete. If you want you can change the namespace of the packages in these files (an easy find and replace) and put them in your project.
 
-## The end
+## bin/app.pl
 
-Strehler is installed in your system! Now you need to configure it and then you can use it for your site!
+In the bin/app.pl you just need to import the Strehler::Admin module before your main module.
+
+```
+#!/usr/bin/env perl
+
+use FindBin;
+use lib "$FindBin::Bin/../lib";
+
+use Strehler::Admin;
+use Site;
+
+Site->dance;
+```
+
+(you can find this file at **example/bin/app.pl**)
