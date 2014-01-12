@@ -1,4 +1,4 @@
-Login with the admin user you creater during the [installation](/wiki/install). On the top on the screen, in the navigation bar, you can now see all the entities Strehler can manage.
+Login with the admin user you created during the [installation](/wiki/install). On the top on the screen, in the navigation bar, you can now see all the entities Strehler can manage.
 
 ## Users
 
@@ -17,17 +17,17 @@ The big category form give you also the possibility to determinate which tags a 
 
 An article has:
 
-* Immagine, an image chosen from the images uploaded via the image form
-* Categoria, a category [mandatory]
+* Image, an image chosen from the images uploaded via the image form
+* Category, a category [mandatory]
 * Tags. As we said, tags field could be a free text field or a set of checkboxes. This change changing article category.
-* Capitolo. Just a numeric index to order articles. When the category is selected you can use the "Prossimo!" button to fetch the bigget number available under that category.
-* data. The date.
+* Order. Just a numeric index to order articles. When the category is selected you can use the "Next!" button to fetch the biggest number available under that category.
+* Date. The date.
 
 Then you have the multilang fields. These fields will be replicated for every language you configured for the CMS.
 
-* Titolo, the article title.
-* Testo, the article content.
+* Title, the article title.
+* Text, the article content.
 
 ## Images
 
-Images as categories and tags as articles, a field to upload the image itself and, as multilanguage fields, just Titolo (title) and Descrizione (description).
+Images have categories and tags as articles, a field to upload the image itself and, as multilanguage fields, just Title and Description.
