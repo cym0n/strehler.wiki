@@ -10,9 +10,9 @@ Welcome to the Strehler wiki! In these pages i'll try to explain the project and
 
 ### [Backoffice interface](wiki/interface)
 
-### [APIs](wiki/api)
+### [Element APIs](wiki/element-api)
 
-### [Extra objects](wiki/extra-objects)
+### [Customization and extra objects](wiki/customization)
 
 ### [TODO](wiki/todo)
  
