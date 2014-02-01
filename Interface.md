@@ -2,7 +2,7 @@ Login with the admin user you created during the [installation](/wiki/install). 
 
 ## Users
 
-The are two profiles in Strehler. The **admin** profile can do everything, the **editor** profile doesn't have access to users and categories. Categories are hidden for editors because they are strongly connected to the site structure, so just the admin should manage them (along with tags, as we will see).
+The are two profiles in Strehler. The **admin** profile can do everything, the **editor** profile doesn't have access to users, categories and logs. Categories are hidden for editors because they are strongly connected to the site structure, so just the admin should manage them (along with tags, as we will see).
 
 ## Categories
 
