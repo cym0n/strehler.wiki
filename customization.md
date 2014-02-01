@@ -8,4 +8,4 @@ However, Strehler gives to the user the opportunity to customize it. If you add 
 ## Extra elements
 
 One of the most powerful features of Strehler is the possibility to add new entities besides Articles and Images very quickly. Once added, the user will be able to manipulate them as the standard ones, with the same interface.
-See the [extra entity tutorial](wiki/extra-entity-tutorial) to see how to do it.
+See the [extra entity tutorial](extra-entity-tutorial) to see how to do it.
