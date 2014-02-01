@@ -60,4 +60,157 @@ Database configuration is obviously the heaviest part of the work because here w
 
 Dump all this with schema loader.
 
-# Forms
+## Forms
+
+Strehler do no introspection to elaborate the form to create/edit robots so we have to write it by ourself.
+It's just HTML::FormFu syntax. You can do everything you want, just remember to keep fields name the same of  the database fields name and pay some attention on category field (just copy the portion of code about it with no changes) (example/forms/my/robots.yml).
+
+```
+attributes:
+    class: well 
+elements:
+    - type: Select
+      id: category_selector
+      name: category
+      label: categoria
+      constraints:
+        type: Required
+        message: 'Categoria necessaria<br />'
+    - type: Select
+      name: subcategory
+      label: sottocategoria
+      id: subcat
+    - type: Block
+      tag: div
+      id: tags-place
+      attributes:
+        class: text label
+    - name: name
+      label: Name
+      attributes: 
+        class: span8
+      constraints:
+        type: Required
+        message: 'Name required<br />'
+    - name: pilot
+      label: Pilot
+      attributes: 
+        class: span8
+    - name: strenght
+      label: Strength
+      attributes: 
+        class: span8
+    - name: speed
+      label: Speed
+      attributes: 
+        class: span8
+    - name: defence
+      label: Defence
+      attributes: 
+        class: span8
+    - name: save
+      type: Block
+      tag: button
+      content: Submit
+      attributes:
+        type: submit
+        class: btn btn-primary
+```
+
+I added also some style according to Strehler layout.
+
+Multilang fields have a file by themselves (example/forms/my/robots_multi.yml)
+
+```
+elements:
+    - name: story
+      label: Story
+    - name: description
+      label: Description
+```
+
+## Classes
+
+Now you need a class that will manage robots. Basic implementation of it is just an extension of Element with metaclass_data overridden (example/lib/Site/Element/Robot.pm).
+
+```
+package Site::Element::Robot;
+
+use Moo;
+use Dancer2;
+
+extends 'Strehler::Element';
+
+
+
+sub metaclass_data 
+{
+    my $self = shift;
+    my $param = shift;
+    my %element_conf = ( item_type => 'robot',
+                         ORMObj => 'Robot',
+                         category_accessor => 'robots',
+                         multilang_children => 'robots_multis' );
+    return $element_conf{$param};
+}
+```
+
+Let's talk about %element_conf.
+
+* item_type: just the label that will recognize your entity, it can be any string you want
+* ORMObj: Name of the main table for DBIx::Class, used in calls like `schema->resultset('Robot')`
+* category_accessor: relationship name in Category module. You can read it from Site::SiteDB::Result::Category module, as here:
+
+```
+__PACKAGE__->has_many(
+  "robots",
+  "Site::SiteDB::Result::Robot",
+  { "foreign.category" => "self.id" },
+  { cascade_copy => 0, cascade_delete => 0 },
+);
+```
+
+* multilang_children: relationship name to the multilang fields. You can read it from Site::SiteDB::Result::Robot module, as here:
+
+```
+__PACKAGE__->has_many(
+  "robots_multis",
+  "Site::SiteDB::Result::RobotsMulti",
+  { "foreign.robot" => "self.id" },
+  { cascade_copy => 0, cascade_delete => 0 },
+);
+```
+
+## Strehler configuration
+
+Now we have to register the new entity. Open the config.yml and write in it:
+
+```
+Strehler:
+    admin_secured: 1
+    languages: ['it', 'en']
+    default_language: 'it'
+    extra_menu:
+        robot:
+            auto: 1
+            label: Robots
+            class: Site::Element::Robot
+            form: forms/my/robots.yml
+            multilang_form: forms/my/robots_multi.yml
+            categorized: 1
+            publishable: 1
+```
+
+Under extra_menu place a key with item_name, as configured in the class. Then you have as attributes:
+
+* auto: with 1 it will make Strehler to auto-generate all the admin path you need.
+* label: just the name that will appear in the topbar
+* class: the element-extended class
+* form: the form
+* multilang_form: the form with multilang elements
+* categorized: if the element will have category
+* publishable: if we want publish/unpublish logic
+
+## Well done!
+
+Run your application. Go in robots section. Write down all the robots you want!
