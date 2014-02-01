@@ -31,3 +31,7 @@ Then you have the multilang fields. These fields will be replicated for every la
 ## Images
 
 Images have categories and tags as articles, a field to upload the image itself and, as multilanguage fields, just Title and Description.
+
+## Activity Log
+
+Every action on Strehler is logged in the activity log that a user with admin access can see in the Logs tab. Here there's the action, its timestamp, the user who did it, and the entity manipulated.
