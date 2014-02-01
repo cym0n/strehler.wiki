@@ -20,12 +20,18 @@ In my projects, the Dancer2 site starts always from src directory, so I can easl
 
 Database connection is done via Dancer2, so you can use every database Dancer2 can manage. In the SQL directory you can find SQL scripts to create Strehler tables. THe only script you need is the **INIT_STREHLER.sql** script. It's just the concatenation of all the other scripts you find in the directory (done using the little **single_script.sh** script). Launching it is like launching all the scripts needed in the right order (the right order is obviously the one give by scripts names 001_... 002_...)
 
-SQL scripts are written looking for a MySQL server. They have no indexes so you can use them also with a MyISAM engine (problems come with this, we'll talk about them soon).
+SQL init script is written looking for a MySQL server. It has no indexes, so you can use it also with a MyISAM engine.
+
+Database indexes are all in the **INDEXES.sql** script. You can run it after the INIT_STREHLER. It will changes all the engines to InnoDB (where needed) and it will apply all the indexes that Strehler will use.
+It's an automatic generated script too, the **single_script_ind.sh** concatenate all the IND00X_ scripts in the SQL directory. Obviously indexes scripts are suitable for a MySQL system too.
+See below why you _should_ run it.
+
+If you're updating Strehler and not installing it from scratch, you can just run all the scripts in the SQL directory that wasn't there on the first installation (speaking about both 00x_ and IND00x_ scripts). DO NOT re-run the init scripts, they could destroy data from your already running site.
 
 ## Admin user
 
 There's just one more script to launch, not added to the project for security reasons.
-In the scripts directory you'll find a perl script **create_admin.pl**. Launch it wherever you like, it's only requirement is Authen::Passphrase::BlowfishCrypt, so make sure it's available. After inserting your preferred admin password, the script will generate a SQL insert. Putting it in your database will give you an admin user (username: admin) to use to enter the Strehler backend. Using that, you can create all the other users you like.
+In the scripts directory you'll find a perl script **create_admin.pl**. Launch it wherever you like, its only requirement is _Authen::Passphrase::BlowfishCrypt_, so make sure it's available. After inserting your preferred admin password, the script will generate a SQL insert. Putting it in your database will give you an admin user (username: admin) to enter the Strehler backend. Using that, you can create all the other users you like.
 
 Problem launching the create_admin.pl script?
 
@@ -47,130 +53,15 @@ After tables creation you need to create the DBIx::Class models to manage them. 
 dbicdump -o dump_directory=. -o components='["InflateColumn::DateTime"]' Site::SiteDB dbi:mysql:database=dbname dbuser dbpassword
 ```
 
-This IS NOT enough.
+If you run also the indexes scripts when creating database, all the models will be dumped by the schema loader in the way Strehler need them. If you don't have indexes you have a problem, because relationships will not be dumped together with the tables.
+You can still use Strehler this way, but you have first to add all the needed relationships to the DBIx::Class modules.
+In the directory **example/lib/Site/SiteDB/Result** you can find all the packages with the correct relationships. You can just copy them from here to your project, changing all the occurencies of Site::SiteDB (the namespace of the dummy project I used as example).
+
+
 As I said SQL scripts don't carry any index so no relationships will be created by the schema loader.
 BUT relationships are used by Strehler... so you have to add them to the models...
 
-(remember! Change all the Site::SiteDB occurrences with your project namespace)
-
-In the Article.pm:
-
-```
-__PACKAGE__->has_many(
-  "contents",
-  "Site::SiteDB::Result::Content",
-  { "foreign.article" => "self.id" },
-  { cascade_copy => 0, cascade_delete => 0 },
-);
-
-__PACKAGE__->belongs_to(
-  "category",
-  "Site::SiteDB::Result::Category",
-  { id => "category" },
-  {
-    is_deferrable => 1,
-    join_type     => "LEFT",
-    on_delete     => undef,
-    on_update     => undef,
-  },
-);
-```
-
-In the Category.pm
-
-```
-__PACKAGE__->has_many(
-  "images",
-  "Site::SiteDB::Result::Image",
-  { "foreign.category" => "self.id" },
-  { cascade_copy => 0, cascade_delete => 0 },
-);
-
-__PACKAGE__->has_many(
-  "articles",
-  "Site::SiteDB::Result::Article",
-  { "foreign.category" => "self.id" },
-  { cascade_copy => 0, cascade_delete => 0 },
-);
-
-__PACKAGE__->belongs_to(
-  "parent_category",
-  "Site::SiteDB::Result::Category",
-  { id => "parent" },
-  {
-    is_deferrable => 1,
-    join_type     => "LEFT",
-    on_delete     => undef,
-    on_update     => undef,
-  },
-);
-
-__PACKAGE__->has_many(
-  "subcategories",
-  "Site::SiteDB::Result::Category",
-  { "foreign.parent" => "self.id" },
-  { cascade_copy => 0, cascade_delete => 0 },
-);
-```
-
-Content.pm
-
-```
-__PACKAGE__->belongs_to(
-  "article",
-  "Site::SiteDB::Result::Article",
-  { id => "article" },
-  {
-    is_deferrable => 1,
-    join_type     => "LEFT",
-    on_delete     => "CASCADE",
-    on_update     => "CASCADE",
-  },
-);
-```
-
-Description.pm
-
-```
-__PACKAGE__->belongs_to(
-  "image",
-  "Site::SiteDB::Result::Image",
-  { id => "image" },
-  {
-    is_deferrable => 1,
-    join_type     => "LEFT",
-    on_delete     => "CASCADE",
-    on_update     => "CASCADE",
-  },
-);
-```
-
-Image.pm
-
-```
-__PACKAGE__->has_many(
-  "descriptions",
-  "Site::SiteDB::Result::Description",
-  { "foreign.image" => "self.id" },
-  { cascade_copy => 0, cascade_delete => 0 },
-);
-
-__PACKAGE__->belongs_to(
-  "category",
-  "Site::SiteDB::Result::Category",
-  { id => "category" },
-  {
-    is_deferrable => 1,
-    join_type     => "LEFT",
-    on_delete     => undef,
-    on_update     => undef,
-  },
-);
-```
-
-I know how painful can it be, i'm looking for a cleaner way to do this but it's still in the todo list. Probably the most urgent issue.
-
-As help, in the directory **example/lib/Site/SiteDB/Result** you can see all the set of models, correct and complete. If you want you can change the namespace of the packages in these files (an easy find and replace) and put them in your project.
+(remember! Change all the Site::SiteDB occurrences with your project namespace and write relationships where you're allowed to, not in the automatical generated part of the file.)
 
 ## bin/app.pl
 
