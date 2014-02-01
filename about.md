@@ -14,7 +14,7 @@ I know, this definition could appear a little generic so let me clarify what Str
 
 * **Strehler is not** a framework. [Dancer2](http://search.cpan.org/~xsawyerx/Dancer2-0.11/lib/Dancer2.pm) is and I used it to create my piece of software. You decide to use Strehler because you already decided to use Dancer2 to design your website. After Strehler installation you keep all Dancer2 features and capabilities, you just add to them the ones coming with Strehler.
 
-So, Strehler is just a backend where you can write and manage contents (texts and images), multilanguage content if you need them. It's just one half of the site you're thinking about, but you can take that half as already done and work only on the other one.
+So, Strehler is just a backend where you can write and manage contents (texts and images), multilanguage contents if you need them. It's just one half of the site you're thinking about, but you can take that half as already done and work only on the other one.
 
 ## About Dancer2
 
