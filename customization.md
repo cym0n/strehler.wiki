@@ -9,3 +9,15 @@ However, Strehler gives to the user the opportunity to customize it. If you add 
 
 One of the most powerful features of Strehler is the possibility to add new entities besides Articles and Images very quickly. Once added, the user will be able to manipulate them as the standard ones, with the same interface.
 See the [extra entity tutorial](extra-entity-tutorial) to see how to do it.
+
+## HTML::FormFu::Strehler::EntitySelect
+
+If you want in your form a select populated with the elements from an entity managed by Strehler you can use the EntitySelect, included in the project. Just add it to your form configuration YAML file as this:
+
+```
+- type: Strehler::EntitySelect
+  name: foreign
+  element: Site::Element::Foreign
+```
+
+Element is the Element module of the entity you want.
