@@ -38,7 +38,7 @@ CREATE TABLE ROBOTS_MULTI
  LANGUAGE VARCHAR(2));
 ```
 
-In this case ROBOT field (the foreign key to ROBOTS table) is mandatory, as the language field (that will distinguish between languages).
+In this case ROBOT field (the foreign key to ROBOTS table) is mandatory, as the language field (that will distinguish between languages). The name for the foreign key field must be the name of the item type, as configured in the configuration file (see below).
 
 Now the indexes script. We'll make CATEGORY field a foreign to CATEGORIES table, and ROBOT in the ROBOTS_MULTI table a foreign to ROBOTS (IND_ROBOTS.sql).
 
