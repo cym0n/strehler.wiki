@@ -197,19 +197,28 @@ Strehler:
             class: Site::Element::Robot
             form: forms/my/robots.yml
             multilang_form: forms/my/robots_multi.yml
+            creatable: 1
+            updatable: 1
+            deletable: 1
             categorized: 1
             publishable: 1
+            custom_list_view: ''
+            role: ''
 ```
 
 Under extra_menu place a key with item_name, as configured in the class. Then you have as attributes:
 
-* auto: with 1 it will make Strehler to auto-generate all the admin path you need.
+* auto: 1 will make Strehler to auto-generate all the admin paths you need.
 * label: just the name that will appear in the topbar
 * class: the element-extended class
 * form: the form
 * multilang_form: the form with multilang elements
-* categorized: if the element will have category
-* publishable: if we want publish/unpublish logic
+* categorized: 1 if the element will have category
+* publishable: 1 if we want publish/unpublish logic
+* creatable: 1 if you can create new elements
+* updatable: 1 if you can modify elements
+* custom_list_view: a template different from the standard one for the list visualization. The template will recieve listed objects in the elements array.
+* role: put here admin if just admin che manipulate the entity, leave it empty if everyone can.
 
 ## Well done!
 
