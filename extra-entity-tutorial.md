@@ -201,6 +201,7 @@ Strehler:
             updatable: 1
             deletable: 1
             categorized: 1
+            ordered: 0
             publishable: 1
             custom_list_view: ''
             role: ''
@@ -214,11 +215,32 @@ Under extra_menu place a key with item_name, as configured in the class. Then yo
 * form: the form
 * multilang_form: the form with multilang elements
 * categorized: 1 if the element will have category
+* ordered: 1 if the element has an order
 * publishable: 1 if we want publish/unpublish logic
 * creatable: 1 if you can create new elements
 * updatable: 1 if you can modify elements
 * custom_list_view: a template different from the standard one for the list visualization. The template will recieve listed objects in the elements array.
 * role: put here admin if just admin che manipulate the entity, leave it empty if everyone can.
+
+### Ordered
+
+Some info about this property because it's not used in the example. When turned on it gives you the possibility to give an order to your elements like in the articles. You need a **display_order** field in your database table (INTEGER) and this complex element in the form:
+
+```
+    - type: Fieldset
+      elements: 
+          - name: display_order
+            id: order
+            label: Order
+          - type: Block
+            id: last
+            name: last
+            tag: button
+            content: Next!
+            attributes:
+              type: button
+              class: btn btn-warning
+```
 
 ## Well done!
 
