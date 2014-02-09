@@ -242,7 +242,7 @@ Some info about this property because it's not used in the example. When turned 
               class: btn btn-warning
 ```
 
-### Date
+### Dated
 
 As ordered, when turned on it gives you the possibility to give a date to your elements like in the articles and order using it. You need a **publish_date** field in your database table (TIMESTAMP) and this element in the form:
 
