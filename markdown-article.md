@@ -25,4 +25,5 @@ sub text
 
 As you can see, it's just an extension of Strehler Article where text is parsed with markdown. In this case we can ignore the language because what we need is just the value of the field, already retrived by the get_ext_data method.
 
+You can find this class at example/lib/Site/Element/MarkdownArticle.pm
 
