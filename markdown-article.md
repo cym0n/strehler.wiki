@@ -27,3 +27,5 @@ As you can see, it's just an extension of Strehler Article where text is parsed 
 
 You can find this class at example/lib/Site/Element/MarkdownArticle.pm
 
+You don't need to register thi element as a new entity. Strehler backend will manage articles using Strehler::Element::Article. Use this class writing front-end routes instead of Strehler::Element::Article to have all texts markdowned.
+
