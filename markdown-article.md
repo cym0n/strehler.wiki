@@ -7,3 +7,22 @@ I hate WYSIWYG editors, they rarely work the right way, but I love the nerd solu
 
 How to make every article text field interpreted as a markdown text and rendered as HTML? Just with a bit of inerithance and Strehler magic!
 
+```
+package Valerius::Element::MarkdownArticle;
+
+use Moo;
+use Text::Markdown 'markdown';
+
+extends 'Strehler::Element::Article';
+
+sub text
+{
+    my $self = shift;
+    my $text = shift;
+    return markdown($text);
+}
+```
+
+As you can see, it's just an extension of Strehler Article where text is parsed with markdown. In this case we can ignore the language because what we need to create the output it's just the value of the field, already retrived by the get_ext_data method.
+
+
