@@ -242,6 +242,23 @@ Some info about this property because it's not used in the example. When turned 
               class: btn btn-warning
 ```
 
+### Date
+
+As ordered, when turned on it gives you the possibility to give a date to your elements like in the articles and order using it. You need a **publish_date** field in your database table (TIMESTAMP) and this element in the form:
+
+```
+    - id: date_of_pub
+      name: publish_date
+      label: Date
+      inflators:
+         - type: DateTime
+           parser:
+              strptime: "%d/%m/%Y"
+      deflator:
+         - type: Strftime
+           strftime: "%d/%m/%Y"
+```
+
 ## Well done!
 
 Run your application. Go in robots section. Write down all the robots you want!
