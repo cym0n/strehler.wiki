@@ -28,3 +28,5 @@ Extending Strehler::Element to create new entities allow you to override every m
 
 There're also two hooks to make life easier. Think about a situation where you have an Entity Site::Element::Foo with an attribute _bar_. If you want it back from the get_basic_data or get_ext_data in a  shape different by what you have in your database, just define a *sub bar* in the class returning it the way you want it. A good example of this is the image field in the Strehler::Element::Article.
 If bar is a field elaborated from the form but not contained in the form, you can implement the logic to save it creating in your class a sub *save_bar* that returns what you want to save. Again, look at Strehler::Element::Article, save_slug method.
+
+For more details look at the [MarkdownArticle tutoria](wiki/markdown-article)
