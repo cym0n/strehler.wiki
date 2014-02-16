@@ -30,3 +30,15 @@ There're also two hooks to make life easier. Think about a situation where you h
 If bar is a field elaborated from the form but not contained in the form, you can implement the logic to save it creating in your class a sub *save_bar* that returns what you want to save. Again, look at Strehler::Element::Article, save_slug method. In this case the hook receive the id of the object and the form object as input.
 
 For more details look at the [MarkdownArticle tutorial](markdown-article)
+
+## Dancer2::Plugin::Strehler
+
+You could need to extend admin routes for many reasons: to rewrite an add/edit route that is not managed well by standard behaviour, to keep in the hands of the admin pages  and functionalities other than the ones offered by Strehler itself.
+
+To do this you just need to create an app including Dancer2::Plugin::Strehler, a Dancer2 plugin shipped with all the other code and already used by Strehler::Admin.
+The plugin will:
+
+* put all your routes under /admin prefix.
+* set layout to Strehler layout, giving you Strehler header and footer in every page.
+* check that only logged user can see your pages.
+
