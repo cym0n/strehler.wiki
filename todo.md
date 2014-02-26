@@ -26,3 +26,7 @@ So thinking about the release process for the system (a one-shot script to do al
 
 Strehler needs search tools. A search tool must be implemented on the list views in standard entities, one, configurable, should go in the list views of custom entities and probably it would be good to have something easy piece of code to call developing the frontend.
 Obviously a LIKE on text fields would be the easy to implement, but i'd like to find some library to do it in a smarter way.
+
+## Cleaner helpers
+
+I tried to implement few sites using Strehler and I still think that writing code using Strehler API is still a bit messed up. I'd like to have cleaner helpers so that custom code can be written in an elegant way. 
