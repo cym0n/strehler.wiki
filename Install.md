@@ -1,3 +1,5 @@
+__WARNING__: This procedure is good for Strehler tagged as 1.0.0. We're working on 1.1.0 to release it on CPAN and allow installation from there. Updates will arrive soon!
+
 So you decided to use Strehler. It's time for you to discover that installation could be a little tricky...
 
 Unfortunately at this time there's not a one-click installation for Strehler. I'm thinking a lot about how to make it smart, but i'm encountering some problems. You can't just get Strehler from CPAN because i'm not sure that the software i create is suitable for a CPAN package. It's... a collection of things, it was designed as a proto-dancer site that you can expand to make it complete. As you can see the project has a structure very similar to the one of a Dancer2 project because... IT IS a Dancer2 project... well, pieces of it.
