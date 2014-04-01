@@ -1,4 +1,4 @@
-Login with the admin user you created during the [installation](/wiki/install). On the top on the screen, in the navigation bar, you can now see all the entities Strehler can manage.
+Login with the admin user you created during the [installation](install). On the top on the screen, in the navigation bar, you can now see all the entities Strehler can manage.
 
 ## Users
 
