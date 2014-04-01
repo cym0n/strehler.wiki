@@ -16,12 +16,6 @@ At this time, adding a new entity means writing by hand the form that will manag
 
 Every modern framework is used to generate RESTful API, so why don't give them with an automatic mechanism as we already do with CRUD?
 
-## Release
-
-Strehler is not a CPAN package. It could be, but i'm not sure it would be the right way to do things. Main problem is that Strehler needd a database configuration that CPAN can't do, i can't think about it as just a package.
-Second problem is i haven't a test suite about it. (yes, i'm a bad boy).
-So thinking about the release process for the system (a one-shot script to do all the install operations could be useful too) is here in the TODO list.
-
 ## Search
 
 Strehler needs search tools. A search tool must be implemented on the list views in standard entities, one, configurable, should go in the list views of custom entities and probably it would be good to have something easy piece of code to call developing the frontend.
