@@ -26,3 +26,5 @@ Strehler saves datetime data in UTC and than displays it using the cofigurated t
 * Use datetime type for database fields
 * Use DateTime inflator in forms
 * When you write a custom save of a form field remember to save the datetime object with timezone UTC
+
+Automatic configurations obviously already follow these rules.
