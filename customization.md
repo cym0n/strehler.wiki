@@ -10,7 +10,7 @@ Strehler homepage is _empty_. Every function is in the topbar so nothing where a
 One of the most powerful features of Strehler is the possibility to add new entities besides Articles and Images very quickly. Once added, the user will be able to manipulate them as the standard ones, with the same interface.
 See the [extra entity tutorial](extra-entity-tutorial) to see how to do it.
 
-## HTML::FormFu::Strehler::EntitySelect
+## Strehler::::FormFu::Element::EntitySelect ([here](http://search.cpan.org/~cymon/Strehler/lib/Strehler/FormFu/Element/EntitySelect.pm))
 
 If you want in your form a select populated with the elements from an entity managed by Strehler you can use the EntitySelect, included in the project. Just add it to your form configuration YAML file as this:
 
