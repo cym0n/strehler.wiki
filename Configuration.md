@@ -1,8 +1,6 @@
 # Configuration
 
-Installation of Strehler could be a lot of work, but its configuration is just fun!
-
-Pulling down the Strehler project you fetched also the directory **example** containing a file named **config.yml.strehler**. In it there're all the lines you can add to your config.yml to configure Strehler. Let's see it:
+Here is an example configuration for Strehler, code to add to your __config.yml__ under the Dancer2 App.
 
 ```
 Strehler:
@@ -12,6 +10,8 @@ Strehler:
     timezone: 'Europe/Rome'
     extra_menu: [...]
 ```
+
+Let's see want all this means.
 
 * admin_secured: with 0 can turn off the login in the backend. You should use this configuration only for development purpose, never in production.
 * languages: all the managed languages. For every language Strehler will ask multilanguage data on element creation.
