@@ -2,8 +2,8 @@
 
 ## Homepage
 
-Strehler homepage is _empty_. Every function is in the topbar so nothing where added in the page. 
-However, Strehler gives to the user the opportunity to customize it. If you add to your project a __strehler-home.tt__ file under your _/views_ root directory that template will be rendered instead of the empty page. 
+Strehler homepage is _empty_. Every function is in the topbar so nothing where added in the page.   
+[Here](http://search.cpan.org/~cymon/Strehler/lib/Strehler/Dancer2/Plugin.pm) is describe a simple way to customize it.
 
 ## Extra elements
 
@@ -41,4 +41,3 @@ The plugin will:
 * put all your routes under /admin prefix.
 * set layout to Strehler layout, giving you Strehler header and footer in every page.
 * check that only logged user can see your pages.
-
