@@ -35,6 +35,8 @@ For more details look at the [MarkdownArticle tutorial](markdown-article)
 
 ## Strehler::Dancer2::Plugin
 
+CPAN documentation ([here](http://search.cpan.org/~cymon/Strehler/lib/Strehler/Dancer2/Plugin.pm))
+
 You could need to extend admin routes for many reasons: to rewrite an add/edit route that is not managed well by standard behaviour, to keep in the hands of the admin pages  and functionalities other than the ones offered by Strehler itself.
 
 To do this you just need to create an app including Dancer2::Plugin::Strehler, a Dancer2 plugin shipped with all the other code and already used by Strehler::Admin.
