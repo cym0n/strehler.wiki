@@ -39,9 +39,17 @@ CPAN documentation ([here](http://search.cpan.org/~cymon/Strehler/lib/Strehler/D
 
 You could need to extend admin routes for many reasons: to rewrite an add/edit route that is not managed well by standard behaviour, to keep in the hands of the admin pages  and functionalities other than the ones offered by Strehler itself.
 
-To do this you just need to create an app including Dancer2::Plugin::Strehler, a Dancer2 plugin shipped with all the other code and already used by Strehler::Admin.
+To do this you just need to create an app including Strehler::Dancer2::Plugin, a Dancer2 plugin shipped with all the other code and already used by Strehler::Admin.
 The plugin will:
 
 * put all your routes under /admin prefix.
 * set layout to Strehler layout, giving you Strehler header and footer in every page.
 * check that only logged user can see your pages.
+
+To use Strehler layout in your App this layout must be imported.
+
+Type
+
+       strehler layout
+
+under the root directory of your Dancer2 app before start developing Strehler Admin pages.
