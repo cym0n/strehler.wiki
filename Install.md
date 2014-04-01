@@ -1,1 +1,1 @@
-(install-1.0.0)
+[install-1.0.0](install-1.0.0)
