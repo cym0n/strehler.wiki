@@ -50,4 +50,4 @@ __under__ the use directive of your main site (es. use My::Site).
 
 Done!
 
-Run your application and under /admin you'll find Strehler structure. Now use Strehler API to use Strehler contents in your site.
+Run your application and under __/admin__ you'll find Strehler structure. Now use Strehler API to use Strehler contents in your site.
