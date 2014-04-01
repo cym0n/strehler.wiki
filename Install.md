@@ -37,7 +37,7 @@ Then
 
      strehler initdb
 
-__BEWARE__. initdb command will drop every strehler table existing in the schema you configured in your Dancer2::Plugin::DBIC to create them from scratch. Pay attention to avoid losing data and __don't use__ this script to upgrade a already deployed Strehler system.
+__BEWARE__. initdb command will drop every strehler table existing in the schema you configured in your Dancer2::Plugin::DBIC to create them from scratch. Pay attention to avoid losing data and __don't use__ this script to upgrade a already deployed Strehler system.    
 During initdb you'll decide the password for your admin user.
 
 In your bin/app.pl
