@@ -2,9 +2,9 @@
 
 ## About Strehler
 
-Perl world is full of good software that can be used for many things, but i think that there're very few tools that give you out-of-the-box components that you can just use while thinking about the features you care. 
+Perl world is full of good software that can be used for many things, but i think that there're very few tools that give you out-of-the-box components that you can just use while thinking about the features you care. This is really painfully in an environment like web, where a lot of people just seek something to install and use without problems.
 
-Strehler is designed to give you a complete backoffice to administrate generic purpose objects, so that you can create contents using it and then publish them on your site in the way you like.
+Strehler is designed to give you a complete backoffice to administrate generic purpose objects on a website, so that you can create contents using it and then publish them on your site in the way you like.
 
 I know, this definition could appear a little generic so let me clarify what Strehler **is not**:
 
