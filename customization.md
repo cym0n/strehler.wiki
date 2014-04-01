@@ -33,7 +33,7 @@ If bar is a field elaborated from the form but not contained in the form, you ca
 
 For more details look at the [MarkdownArticle tutorial](markdown-article)
 
-## Dancer2::Plugin::Strehler
+## Strehler::Dancer2::Plugin
 
 You could need to extend admin routes for many reasons: to rewrite an add/edit route that is not managed well by standard behaviour, to keep in the hands of the admin pages  and functionalities other than the ones offered by Strehler itself.
 
