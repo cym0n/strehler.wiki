@@ -44,7 +44,7 @@ In your bin/app.pl
 
 add 
 
-      use Strehler::Admin 
+      use Strehler::Admin; 
 
 __under__ the use directive of your main site (es. use My::Site).
 
