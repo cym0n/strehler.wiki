@@ -1,6 +1,6 @@
 # TODO
 
-From its still-not-released version 1.0.0 Strehler can be used for projects of many scales.
+Strehler can be used for projects of many scales.
 
 This doesn't mean that Strehler is completed, a lot of work is still to do and i'm writing this page also to see if someone wants to help.
 
