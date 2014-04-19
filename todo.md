@@ -18,8 +18,7 @@ Every modern framework is used to generate RESTful API, so why don't give them w
 
 ## Search
 
-Strehler needs search tools. A search tool must be implemented on the list views in standard entities, one, configurable, should go in the list views of custom entities and probably it would be good to have something easy piece of code to call developing the frontend.
-Obviously a LIKE on text fields would be the easy to implement, but i'd like to find some library to do it in a smarter way.
+Strehler has a search box in the admin interface, it's just a like on some fields. Should I implement something smarter? I'm not thinking about the backend where the like is enough, but something optimized for the frontend could help.
 
 ## Cleaner helpers
 
