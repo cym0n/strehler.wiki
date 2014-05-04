@@ -2,7 +2,7 @@
 
 ## Homepage
 
-Strehler homepage is _empty_. Every function is in the topbar so nothing where added in the page.   
+Strehler homepage is _empty_. Every function is in the topbar so nothing is in the page.   
 [Here](http://search.cpan.org/~cymon/Strehler/lib/Strehler/Dancer2/Plugin.pm) is describe a simple way to customize it.
 
 ## Extra elements
