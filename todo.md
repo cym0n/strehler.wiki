@@ -24,6 +24,6 @@ Strehler has a search box in the admin interface, it's just a like on some field
 
 I tried to implement few sites using Strehler and I still think that writing code using Strehler API is still a bit messed up. I'd like to have cleaner helpers so that custom code can be written in an elegant way. 
 
-## Scripter custom elements
+## Scripted custom elements
 
 I tried to make custom elements procedure as slim as possible, but it's not enough. A script to make instantly a DB table a Strehler class could be useful...
